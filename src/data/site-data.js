@@ -5,7 +5,7 @@ export const siteConfig = {
   brandName: '베가티켓',
   brandNameKo: '베가티켓',
   tagline: '소액결제 · 정보이용료 · 신용카드 현금화 전문',
-  lineUrl: 'https://line.me/ti/p/BJ49p8mrNa',
+  lineUrl: 'https://line.me/ti/p/4NJrWLce2Q',
   kakaoUrl: 'https://open.kakao.com/o/s2UEjSHi',
   businessHours: '24시간 연중무휴',
   companyName: '베가티켓',
