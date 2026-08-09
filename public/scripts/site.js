@@ -374,7 +374,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  if (prefersReducedMotion || !finePointer) return;
+  // 터치 기기는 wheel 이벤트가 없으므로 스크롤 방향으로 헤더 축소를 제어한다.
+  // (모바일에서는 상단 공지 배너만 접히고 로고·햄버거 줄은 그대로 남는다)
+  if (!finePointer) {
+    const TOUCH_INTENT = 8;
+    let lastY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastY;
+
+      if (y <= HEADER_TOGGLE_OFFSET) {
+        lastY = y;
+        setHeaderMainHidden(false);
+        return;
+      }
+
+      if (Math.abs(delta) < TOUCH_INTENT) return;
+      lastY = y;
+      setHeaderMainHidden(delta > 0);
+    }, { passive: true });
+
+    return;
+  }
+
+  if (prefersReducedMotion) return;
 
   window.addEventListener('wheel', (event) => {
     const wheelDistance = Math.abs(normalizeWheelDelta(event));

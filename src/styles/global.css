@@ -108,6 +108,9 @@
   --color-primary: #ef1f2d;
   --color-primary-dark: #c9101b;
   --color-primary-soft: #fff0f1;
+  /* 라인 공식 브랜드 그린 (--color-line 은 테두리 색이니 혼동 주의) */
+  --brand-line: #06c755;
+  --brand-line-dark: #05b04b;
   --shadow-soft: 0 18px 40px rgba(45, 49, 56, 0.08);
   --container: 1240px;
   --section-space: 72px;
@@ -118,7 +121,9 @@
 }
 
 html {
-  background: var(--color-bg);
+  /* iOS 에서 위로 당겼을 때(고무줄 스크롤) · 홈화면 앱의 상태바 영역에 노출되는 색.
+     캔버스 배경은 html 에서 전파되므로 헤더와 같은 검정으로 둬야 최상단에 회색 여백이 안 생깁니다. */
+  background: #000;
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: #111 #f1f3f6;
@@ -126,6 +131,8 @@ html {
 
 body {
   margin: 0;
+  /* html 이 검정이므로 본문 영역은 body 가 직접 칠합니다 */
+  min-height: 100vh;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
@@ -300,6 +307,30 @@ svg {
   height: 23px;
 }
 
+/* 라인 버튼 — 공식 브랜드 그린 + 라인 심볼 (카톡 버튼과 동일 구조) */
+.site-button--line {
+  background: var(--brand-line);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.site-button--line:hover {
+  background: var(--brand-line-dark);
+}
+
+.site-button--line::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  background: url('/images/line_symbol.svg') center / contain no-repeat;
+}
+
+.site-button--line.site-button--large::before {
+  width: 23px;
+  height: 23px;
+}
+
 .site-button--light {
   background: #fff;
   color: var(--color-text);
@@ -313,11 +344,6 @@ svg {
 .site-button--white {
   background: #fff;
   color: var(--color-text);
-}
-
-.site-button--outline-white {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .site-button--large {
@@ -337,24 +363,6 @@ svg {
 .home-hero__actions .site-button,
 .site-header__action-block .site-button {
   white-space: nowrap;
-}
-/* 라인 말풍선 아이콘 — 히어로 · 헤더 · CTA 배너 공통 (카톡 버튼과 동일 방식)
-   mask 로 찍어서 아이콘 색이 버튼 글자색(currentColor)을 그대로 따라감:
-   빨간 버튼 위에서는 흰색, 흰 버튼 위에서는 빨간색으로 자동 반전 */
-.home-hero__actions .site-button--primary::before,
-.site-header__action-block .site-button--primary::before,
-.cta-banner__actions .site-button--outline-white::before {
-  content: '';
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%203C6.9%203%202.8%206.4%202.8%2010.6c0%202.7%201.8%205.1%204.5%206.4-.2.7-.7%202.5-.8%202.9%200%200-.1.3.1.4.2.1.4%200%20.4%200%20.5-.1%203-2%204-2.6.4%200%20.7.1%201.1.1%205.1%200%209.2-3.4%209.2-7.6S17.1%203%2012%203z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%203C6.9%203%202.8%206.4%202.8%2010.6c0%202.7%201.8%205.1%204.5%206.4-.2.7-.7%202.5-.8%202.9%200%200-.1.3.1.4.2.1.4%200%20.4%200%20.5-.1%203-2%204-2.6.4%200%20.7.1%201.1.1%205.1%200%209.2-3.4%209.2-7.6S17.1%203%2012%203z%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
-}
-.home-hero__actions .site-button--primary.site-button--large::before {
-  width: 23px;
-  height: 23px;
 }
 
 .site-logo {
@@ -377,35 +385,195 @@ svg {
   z-index: 50;
 }
 
+/* ─── 최상단 공지 배너 ──────────────────────────────────────
+   배너 악센트 = 사이트 메인 레드. 초록은 라인 문구에만 씁니다.
+   은색으로 되돌리려면 아래 3줄을 교체하고 .utility-badge 배경을
+   linear-gradient(160deg,#fff,#d3dae2 46%,#98a1ad) / color:#14161a 로:
+     --utility-accent: #d6dce4;
+     --utility-accent-dim: rgba(214, 220, 228, 0.26);
+     --utility-accent-glow: rgba(214, 220, 228, 0.14);        */
 .site-header__utility {
-  background: #000;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
+  --utility-accent: #ef1f2d;
+  --utility-accent-dim: rgba(239, 31, 45, 0.38);
+  --utility-accent-glow: rgba(239, 31, 45, 0.2);
+
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 180% at 10% 50%, var(--utility-accent-glow) 0%, transparent 60%),
+    linear-gradient(90deg, #0a0c0f 0%, #000 52%, #0a0c0f 100%);
+  border-bottom: 1px solid var(--utility-accent-dim);
   color: #f4f5f7;
   font-size: 13px;
+  /* 모바일에서 스크롤 시 접히도록 (데스크톱은 접히지 않음) */
+  max-height: 80px;
+  transition:
+    max-height 0.36s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.24s ease;
+}
+
+/* 좌→우로 훑고 지나가는 광택 (붉은 기 + 흰 코어) */
+.site-header__utility::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 38%,
+    rgba(239, 31, 45, 0.2) 47%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(239, 31, 45, 0.2) 53%,
+    transparent 62%
+  );
+  transform: translateX(-100%);
+  animation: utility-shine 7s ease-in-out infinite;
+}
+
+@keyframes utility-shine {
+  0%, 62% { transform: translateX(-100%); }
+  100%    { transform: translateX(100%); }
 }
 
 .site-header__utility-inner {
-  min-height: 44px;
+  position: relative;
+  z-index: 1;
+  min-height: 46px;
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 14px;
 }
 
-.site-header__utility-text {
+/* NOTICE 배지 + 깜빡이는 라이브 도트 */
+.utility-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  /* 사이트 메인 레드 그라디언트 */
+  background: linear-gradient(160deg, #ff5a63 0%, #ef1f2d 48%, #c11019 100%);
+  color: #fff;
+  font-family: var(--font-paperlogy);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 0 16px rgba(239, 31, 45, 0.55);
+}
+
+/* 라이브 인디케이터 */
+.utility-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: utility-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes utility-pulse {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%      { opacity: 0.25; transform: scale(0.65); }
+}
+
+/* 모바일 흐름 공지 — 그룹 2개를 이어붙이고 정확히 절반만 밀어 무한 반복 */
+@keyframes utility-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* 공지 문구 */
+.utility-notice {
   margin: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.utility-notice__track {
+  display: flex;
+  align-items: center;
+}
+
+.utility-notice__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 복제본은 모바일 흐름 배너에서만 사용 */
+.utility-notice__group--clone {
+  display: none;
+}
+
+/* 헤드라인 — 흰색 */
+.utility-notice strong {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
+}
+
+/* 라인 언급 문구 — 라인 브랜드 그린 */
+.utility-notice__line {
+  color: var(--brand-line);
+  font-weight: 700;
+  text-shadow: 0 0 18px rgba(6, 199, 85, 0.5);
+}
+
+.utility-notice__divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* 우측 라인 바로가기 버튼 */
+.utility-cta {
+  flex: 0 0 auto;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  opacity: 0.9;
-}
-
-.site-header__utility-text span,
-.site-header__line-icon {
-  color: var(--color-primary);
-}
-
-.site-header__utility-text a {
+  height: 27px;
+  padding: 0 13px;
+  border: 1px solid rgba(6, 199, 85, 0.6);
+  border-radius: 999px;
+  color: var(--brand-line);
+  font-size: 12px;
   font-weight: 800;
+  white-space: nowrap;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.utility-cta::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  background: url('/images/line_symbol.svg') center / contain no-repeat;
+}
+
+.utility-cta::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-right: 1.6px solid currentColor;
+  border-top: 1.6px solid currentColor;
+  transform: translateX(-1px) rotate(45deg);
+}
+
+.utility-cta:hover {
+  background: var(--brand-line);
+  border-color: var(--brand-line);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .site-header__hero-band {
@@ -418,33 +586,12 @@ svg {
   content: none;
 }
 
-.site-header__social,
-.site-footer__social {
-  margin-left: auto;
-  display: flex;
-  gap: 8px;
-}
-
-.site-header__social span,
-.site-footer__social span,
-.site-header__social a,
-.site-footer__social a {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-}
 
 .site-header__main {
   min-height: 100px;
   max-height: 100px;
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 28px;
   overflow: hidden;
@@ -469,27 +616,6 @@ svg {
   margin: 9px 0 0;
   color: var(--color-muted);
   font-size: 13px;
-}
-
-.site-header__contact-block {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  column-gap: 8px;
-  min-width: 260px;
-}
-
-.site-header__line-id {
-  color: #fff;
-  font-size: 24px;
-  font-weight: 950;
-  line-height: 1.1;
-}
-
-.site-header__line-note {
-  grid-column: 2 / 3;
-  color: var(--color-muted);
-  font-size: 12px;
 }
 
 .site-header__action-block {
@@ -1205,8 +1331,20 @@ svg {
     transform: none;
   }
 
-  .section-bridge-marquee__track {
+  .section-bridge-marquee__track,
+  .site-header__utility::after,
+  .utility-badge__dot,
+  .utility-notice__track {
     animation: none;
+  }
+
+  .site-header__utility::after {
+    opacity: 0;
+  }
+
+  /* 애니메이션을 끄면 복제본이 정지 상태로 남으므로 숨김 */
+  .utility-notice__group--clone {
+    display: none;
   }
 }
 
@@ -1971,10 +2109,15 @@ svg {
   color: #211a1d;
 }
 
-.cta-banner__actions .site-button--outline-white {
-  border-color: #fff;
-  background: #fff;
-  color: var(--color-primary);
+.cta-banner__actions .site-button--line {
+  border-color: var(--brand-line);
+  background: var(--brand-line);
+  color: #fff;
+}
+
+.cta-banner__actions .site-button--line:hover {
+  border-color: var(--brand-line-dark);
+  background: var(--brand-line-dark);
 }
 
 .sub-hero {
@@ -2406,7 +2549,7 @@ svg {
 
 .site-footer__top {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   gap: 28px;
   align-items: center;
 }
@@ -2660,21 +2803,14 @@ body.has-policy-modal {
 }
 
 .floating-line {
-  background: #06c755;
+  background: var(--brand-line);
 }
 
 .floating-kakao {
   background: #fbe300;
 }
 
-.floating-mega {
-  color: #fff;
-  font-family: var(--font-paperlogy);
-  font-size: 11px;
-  font-weight: 950;
-  letter-spacing: 0;
-}
-
+.floating-line__symbol,
 .floating-kakao__symbol {
   width: 29px;
   height: 29px;
@@ -2742,13 +2878,30 @@ body.has-policy-modal {
     grid-template-columns: 1fr auto;
   }
 
-  .site-header__contact-block,
-  .site-header__action-block {
+  .site-header__action-block,
+  .utility-cta {
     display: none;
   }
 
   .site-header__menu-button {
     display: block;
+  }
+
+  /* 모바일에서는 로고·햄버거가 있는 메인 줄을 접으면 안 되므로 그대로 두고,
+     대신 상단 공지 배너를 접어 헤더 높이를 117px -> 76px 로 줄입니다. */
+  .site-header--main-hidden .site-header__main {
+    min-height: 76px;
+    max-height: none;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .site-header--main-hidden .site-header__utility {
+    max-height: 0;
+    opacity: 0;
+    /* 투명 테두리를 남기면 1px 틈으로 본문이 비치므로 폭 자체를 0 으로 */
+    border-bottom-width: 0;
   }
 
   .site-nav {
@@ -2844,27 +2997,38 @@ body.has-policy-modal {
     width: min(100% - 28px, var(--container));
   }
 
-  .site-header__utility {
-    border-bottom: 0;
-  }
-
   .site-header__utility-inner {
-    min-height: 38px;
-    gap: 12px;
-    overflow: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
+    min-height: 40px;
+    gap: 10px;
   }
 
-  .site-header__utility-inner::-webkit-scrollbar {
-    display: none;
+  .utility-badge {
+    height: 20px;
+    padding: 0 9px 0 8px;
+    font-size: 10px;
   }
 
-  .site-header__utility-text {
+  /* 좁은 화면에서는 문구가 잘리므로 흐르는 공지 배너로 전환 (스와이프 없이 전문 노출) */
+  .utility-notice {
+    flex: 1 1 auto;
+    overflow: hidden;
     font-size: 12px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 20px), transparent 100%);
   }
 
-  .site-header__social,
+  .utility-notice__track {
+    animation: utility-ticker 17s linear infinite;
+  }
+
+  .utility-notice__group {
+    padding-right: 28px;
+  }
+
+  .utility-notice__group--clone {
+    display: inline-flex;
+  }
+
   .site-header__tagline {
     display: none;
   }
@@ -3275,10 +3439,86 @@ body.has-policy-modal {
 
   .site-footer__contact-list {
     flex-direction: column;
-    gap: 10px;
+    gap: 2px;
   }
 
-  .site-footer__social {
-    margin-left: 0;
+  /* ── 터치 타겟 확보 (Apple HIG 44x44) ────────────────────── */
+  .site-footer__contact-list a,
+  .site-footer__links a,
+  .site-footer__links button,
+  .home-info-card__head a,
+  .service-card__link,
+  .support-card a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .home-info-card__head a,
+  .service-card__link,
+  .support-card a {
+    padding-inline: 14px;
+  }
+
+  /* 한 글자짜리 링크("홈")도 최소 44px 폭 확보 */
+  .site-footer__links {
+    gap: 4px 2px;
+  }
+
+  .site-footer__links a,
+  .site-footer__links button {
+    justify-content: center;
+    min-width: 44px;
+    padding-inline: 9px;
+  }
+
+  /* 헤더·푸터 로고 both */
+  .site-logo {
+    min-height: 44px;
+  }
+
+  .section-scroll-button {
+    width: 44px;
+    height: 44px;
+    margin: -22px auto;
+  }
+
+  .site-nav__link {
+    min-height: 48px;
+  }
+
+  /* ── 가독성: 10px -> 11px ───────────────────────────────── */
+  .hero-proof-item em,
+  .utility-badge {
+    font-size: 11px;
+  }
+
+  /* ── 플로팅 버튼이 히어로 CTA·본문을 덮는 문제 ───────────── */
+  .floating_bubble {
+    display: none;
+  }
+
+  .floating_btn {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* 320px 급 초소형 화면: 플로팅 버튼을 더 줄여 본문 CTA 침범을 최소화 */
+@media (max-width: 360px) {
+  .floating {
+    right: 10px;
+    gap: 8px;
+  }
+
+  .floating_btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .floating-line__symbol,
+  .floating-kakao__symbol {
+    width: 26px;
+    height: 26px;
   }
 }

@@ -47,8 +47,8 @@ const canonicalUrl = new URL(canonical, Astro.site ?? 'https://example.com').toS
           <strong>24</strong>시간<br />
           친절 대응
         </div>
-        <a class="floating_btn floating-line" href={siteConfig.lineUrl} aria-label="라인 24시간 상담">
-          <span class="floating-mega" aria-hidden="true">LINE</span>
+        <a class="floating_btn floating-line" href={siteConfig.lineUrl} aria-label="라인 상담">
+          <img class="floating-line__symbol" src="/images/line_symbol.svg" alt="" loading="lazy" />
         </a>
         <a class="floating_btn floating-kakao" href={siteConfig.kakaoUrl} aria-label="카카오톡 상담">
           <img class="floating-kakao__symbol" src="/images/kakaotalk_symbol.png" alt="" loading="lazy" />

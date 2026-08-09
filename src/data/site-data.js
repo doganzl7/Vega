@@ -1,16 +1,12 @@
-// TODO: 실제 라인 ID로 교체하세요. 여기 한 줄만 바꾸면 사이트 전체에 반영됩니다.
-//  - 공식 계정(LINE Official Account): '@아이디'
-//  - 개인 계정: '~아이디'
-const LINE_ID = 'vgtk24';
+// 상담 채널. 아이디는 화면에 노출하지 않고 버튼·링크로만 연결됩니다.
+// 참고용 아이디 기록 (화면 미노출) — 라인 vgtk24 / 카카오톡 @VEGATICKET
 
 export const siteConfig = {
   brandName: '베가티켓',
   brandNameKo: '베가티켓',
   // TODO: 상품권 판매 문구로 교체
   tagline: '상품권 판매 전문',
-  lineId: LINE_ID,
-  lineUrl: `https://line.me/ti/p/BJ49p8mrNa`,
-  kakaoId: '@VEGATICKET',
+  lineUrl: 'https://line.me/ti/p/BJ49p8mrNa',
   kakaoUrl: 'https://open.kakao.com/o/s2UEjSHi',
   businessHours: '24시간 연중무휴',
   companyName: '베가티켓',

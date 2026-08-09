@@ -6,13 +6,23 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 <header class="site-header">
   <div class="site-header__utility">
     <div class="site-container site-header__utility-inner">
-      <p class="site-header__utility-text"><span aria-hidden="true">LINE</span> 상담문의 <a href={siteConfig.lineUrl}>{siteConfig.lineId}</a></p>
-      <p class="site-header__utility-text"><span aria-hidden="true">KAKAO</span> 카카오톡 {siteConfig.kakaoId}</p>
-      <p class="site-header__utility-text"><span aria-hidden="true">24H</span> 업무시간 {siteConfig.businessHours}</p>
-      <div class="site-header__social" aria-label="소셜 링크">
-        <a href={siteConfig.kakaoUrl}>talk</a>
-        <a href="/" aria-label="즐겨찾기">★</a>
-      </div>
+      <span class="utility-badge"><i class="utility-badge__dot" aria-hidden="true"></i>NOTICE</span>
+      <p class="utility-notice">
+        <span class="utility-notice__track">
+          <span class="utility-notice__group">
+            <strong>365일 24시간 연중무휴 언제든 빠른상담 가능!</strong>
+            <i class="utility-notice__divider" aria-hidden="true"></i>
+            <span class="utility-notice__line">LINE에서 빠르고 친절한 상담 받아보세요! 입금까지 3분이면 충분합니다.</span>
+          </span>
+          {/* 모바일 흐름 배너용 복제본 — 데스크톱에서는 숨김 */}
+          <span class="utility-notice__group utility-notice__group--clone" aria-hidden="true">
+            <strong>365일 24시간 연중무휴 언제든 빠른상담 가능!</strong>
+            <i class="utility-notice__divider"></i>
+            <span class="utility-notice__line">LINE에서 빠르고 친절한 상담 받아보세요! 입금까지 3분이면 충분합니다.</span>
+          </span>
+        </span>
+      </p>
+      <a class="utility-cta" href={siteConfig.lineUrl}>라인 상담 바로가기</a>
     </div>
   </div>
 
@@ -22,14 +32,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         <SiteLogo variant="white" />
         <p class="site-header__tagline">{siteConfig.tagline}</p>
       </div>
-      <div class="site-header__contact-block" aria-label="라인 상담">
-        <span class="site-header__line-icon" aria-hidden="true">LINE</span>
-        <a class="site-header__line-id" href={siteConfig.lineUrl}>{siteConfig.lineId}</a>
-        <span class="site-header__line-note">365일 24시간, 언제든지 상담 가능합니다.</span>
-      </div>
       <div class="site-header__action-block">
         <a class="site-button site-button--kakao" href={siteConfig.kakaoUrl}>카카오톡 상담</a>
-        <a class="site-button site-button--primary" href={siteConfig.lineUrl}>라인 상담</a>
+        <a class="site-button site-button--line" href={siteConfig.lineUrl}>라인 상담</a>
       </div>
       <button class="site-header__menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" data-mobile-menu-toggle>
         <span class="site-header__menu-line"></span>
