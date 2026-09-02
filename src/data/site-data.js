@@ -1,11 +1,15 @@
 // 상담 채널. 아이디는 화면에 노출하지 않고 버튼·링크로만 연결됩니다.
-// 참고용 아이디 기록 (화면 미노출) — 라인 vgtk24 / 카카오톡 @VEGATICKET
+// 참고용 아이디 기록 (화면 미노출) — 카카오톡 @VEGATICKET
+//
+// 전화 회선 미개통 상태이므로 대표번호는 코드 어디에도 두지 않습니다.
+// '전화 상담' 버튼은 data-tel-consult 로만 표시하고, 실제 연결은 카카오톡으로 넘깁니다.
+// (tel: 링크를 쓰면 소스보기·마우스오버 상태표시줄에 번호가 그대로 드러납니다)
+// 회선이 살아나면 phoneNumber 를 되살리고 아래 링크들을 tel: 로 되돌리면 됩니다.
 
 export const siteConfig = {
   brandName: '베가티켓',
   brandNameKo: '베가티켓',
   tagline: '소액결제 · 정보이용료 · 신용카드 현금화 전문',
-  lineUrl: 'https://vvd.im/VGTK24',
   kakaoUrl: 'https://vvd.im/VGTK365',
   businessHours: '24시간 연중무휴',
   companyName: '베가티켓',
@@ -70,7 +74,7 @@ export const benefits = [
 ];
 
 export const processSteps = [
-  { step: '01', title: '상담 신청', text: '카카오톡 또는 라인으로 상담을 신청합니다.', tag: '24시간 연결' },
+  { step: '01', title: '상담 신청', text: '카카오톡 또는 전화로 상담을 신청합니다.', tag: '24시간 연결' },
   { step: '02', title: '한도 확인', text: '소액결제 가능 한도와 진행 가능 상품을 확인합니다.', tag: '지급률 안내' },
   { step: '03', title: '진행 안내', text: '상담 내용을 바탕으로 진행 절차와 유의사항을 안내합니다.', tag: '안전 안내' },
   { step: '04', title: '입금 확인', text: '진행 완료 후 입금과 완료 알림을 확인합니다.', tag: '완료 알림' }

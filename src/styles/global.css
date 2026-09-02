@@ -108,9 +108,15 @@
   --color-primary: #ef1f2d;
   --color-primary-dark: #c9101b;
   --color-primary-soft: #fff0f1;
-  /* 라인 공식 브랜드 그린 (--color-line 은 테두리 색이니 혼동 주의) */
-  --brand-line: #06c755;
-  --brand-line-dark: #05b04b;
+  /* 전화 상담 딥 와인 레드 (--color-line 은 테두리 색이니 혼동 주의)
+     메인 레드(--color-primary)보다 어둡고 채도를 낮춰 서로 안 뭉개지게 잡았습니다. */
+  --brand-tel: #9c1c2c;
+  --brand-tel-dark: #7d1523;
+  /* 레드 그라디언트 CTA 배너 위에서만 쓰는 잉크 톤 (배경에 묻히지 않게) */
+  --brand-tel-ink: #4a0f18;
+  /* 카카오톡 브랜드 옐로우 + 그 위에 얹는 잉크 톤 */
+  --brand-kakao: #fbe300;
+  --brand-kakao-ink: #211a1d;
   --shadow-soft: 0 18px 40px rgba(45, 49, 56, 0.08);
   --container: 1240px;
   --section-space: 72px;
@@ -286,12 +292,12 @@ svg {
 
 .site-button--kakao {
   background: #fff;
-  color: #211a1d;
+  color: var(--brand-kakao-ink);
   box-shadow: var(--shadow-soft);
 }
 
 .site-button--kakao:hover {
-  background: #fbe300;
+  background: var(--brand-kakao);
 }
 
 .site-button--kakao::before {
@@ -307,26 +313,26 @@ svg {
   height: 23px;
 }
 
-/* 라인 버튼 — 공식 브랜드 그린 + 라인 심볼 (카톡 버튼과 동일 구조) */
-.site-button--line {
-  background: var(--brand-line);
+/* 전화 상담 버튼 — 딥 와인 레드 + 수화기 심볼 (카톡 버튼과 동일 구조) */
+.site-button--tel {
+  background: var(--brand-tel);
   color: #fff;
   box-shadow: var(--shadow-soft);
 }
 
-.site-button--line:hover {
-  background: var(--brand-line-dark);
+.site-button--tel:hover {
+  background: var(--brand-tel-dark);
 }
 
-.site-button--line::before {
+.site-button--tel::before {
   content: '';
   flex: 0 0 auto;
   width: 18px;
   height: 18px;
-  background: url('/images/line_symbol.svg') center / contain no-repeat;
+  background: url('/images/phone_symbol.svg') center / contain no-repeat;
 }
 
-.site-button--line.site-button--large::before {
+.site-button--tel.site-button--large::before {
   width: 23px;
   height: 23px;
 }
@@ -351,7 +357,7 @@ svg {
   padding-inline: 30px;
 }
 
-/* 카톡 · 라인 버튼 동일 크기 (히어로 · 상단 헤더) */
+/* 카톡 · 전화 버튼 동일 크기 (히어로 · 상단 헤더) */
 .home-hero__actions .site-button {
   flex: 1 1 0;
   max-width: 220px;
@@ -386,7 +392,7 @@ svg {
 }
 
 /* ─── 최상단 공지 배너 ──────────────────────────────────────
-   배너 악센트 = 사이트 메인 레드. 초록은 라인 문구에만 씁니다.
+   배너 악센트 = 사이트 메인 레드. 카카오톡 CTA만 흰 바탕으로 띄웁니다.
    은색으로 되돌리려면 아래 3줄을 교체하고 .utility-badge 배경을
    linear-gradient(160deg,#fff,#d3dae2 46%,#98a1ad) / color:#14161a 로:
      --utility-accent: #d6dce4;
@@ -519,11 +525,11 @@ svg {
   text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
 }
 
-/* 라인 언급 문구 — 라인 브랜드 그린 */
-.utility-notice__line {
-  color: var(--brand-line);
+/* 카카오톡 상담 강조 문구 — 헤드라인과 같은 흰색 계열 */
+.utility-notice__kakao {
+  color: #fff;
   font-weight: 700;
-  text-shadow: 0 0 18px rgba(6, 199, 85, 0.5);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
 }
 
 .utility-notice__divider {
@@ -533,7 +539,7 @@ svg {
   background: rgba(255, 255, 255, 0.28);
 }
 
-/* 우측 라인 바로가기 버튼 */
+/* 우측 카카오톡 상담 바로가기 버튼 */
 .utility-cta {
   flex: 0 0 auto;
   margin-left: auto;
@@ -542,21 +548,24 @@ svg {
   gap: 7px;
   height: 27px;
   padding: 0 13px;
-  border: 1px solid rgba(6, 199, 85, 0.6);
-  border-radius: 999px;
-  color: var(--brand-line);
+  border: 1px solid #fff;
+  /* 알약 대신 .site-button 과 같은 사이트 시그니처 라디우스 */
+  border-radius: 14px 6px 14px 6px;
+  background: #fff;
+  color: var(--brand-kakao-ink);
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
 }
 
+/* 공식 카카오톡 심볼 원본 그대로 (.site-button--kakao 와 동일한 에셋) */
 .utility-cta::before {
   content: '';
   flex: 0 0 auto;
   width: 14px;
   height: 14px;
-  background: url('/images/line_symbol.svg') center / contain no-repeat;
+  background: url('/images/kakaotalk_symbol.png') center / contain no-repeat;
 }
 
 .utility-cta::after {
@@ -570,9 +579,9 @@ svg {
 }
 
 .utility-cta:hover {
-  background: var(--brand-line);
-  border-color: var(--brand-line);
-  color: #fff;
+  background: var(--brand-kakao);
+  border-color: var(--brand-kakao);
+  color: var(--brand-kakao-ink);
   transform: translateY(-1px);
 }
 
@@ -2104,20 +2113,22 @@ svg {
 }
 
 .cta-banner__actions .site-button--kakao {
-  border-color: #fbe300;
-  background: #fbe300;
-  color: #211a1d;
+  border-color: var(--brand-kakao);
+  background: var(--brand-kakao);
+  color: var(--brand-kakao-ink);
 }
 
-.cta-banner__actions .site-button--line {
-  border-color: var(--brand-line);
-  background: var(--brand-line);
+/* 배너 배경이 메인 레드 그라디언트라 --brand-tel 을 그대로 쓰면 묻힙니다.
+   여기서만 잉크 톤으로 떨어뜨려 대비를 확보합니다. */
+.cta-banner__actions .site-button--tel {
+  border-color: var(--brand-tel-ink);
+  background: var(--brand-tel-ink);
   color: #fff;
 }
 
-.cta-banner__actions .site-button--line:hover {
-  border-color: var(--brand-line-dark);
-  background: var(--brand-line-dark);
+.cta-banner__actions .site-button--tel:hover {
+  border-color: #340a11;
+  background: #340a11;
 }
 
 .sub-hero {
@@ -2596,12 +2607,145 @@ svg {
   display: none;
 }
 
-body.has-policy-modal {
+body.has-policy-modal,
+body.has-tel-modal {
   overflow: hidden;
 }
 
-.policy-modal[hidden] {
+.policy-modal[hidden],
+.tel-modal[hidden] {
   display: none;
+}
+
+/* ── 전화 → 카카오톡 우회 안내 팝업 ───────────────────────────── */
+.tel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.tel-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tel-modal.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tel-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.52);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.tel-modal.is-open .tel-modal__backdrop {
+  opacity: 1;
+}
+
+.tel-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(400px, 100%);
+  padding: 40px 32px 32px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--color-text);
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(17, 24, 39, 0.22);
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 260ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tel-modal.is-open .tel-modal__dialog {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tel-modal.is-closing .tel-modal__dialog {
+  opacity: 0;
+  transform: translateY(34px);
+}
+
+.tel-modal__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  padding-bottom: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(17, 24, 39, 0.16);
+}
+
+.tel-modal__icon {
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--brand-tel) url('/images/phone_symbol.svg') center / 27px 27px no-repeat;
+  box-shadow: 0 10px 24px rgba(156, 28, 44, 0.34);
+}
+
+.tel-modal__title {
+  margin: 0 0 12px;
+  font-family: var(--font-paperlogy);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tel-modal__desc {
+  margin: 0 0 24px;
+  color: #4b5563;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.tel-modal__cta {
+  width: 100%;
+}
+
+.tel-modal__hint {
+  margin: 14px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .tel-modal__dialog {
+    padding: 34px 22px 26px;
+  }
+
+  .tel-modal__title {
+    font-size: 19px;
+  }
+
+  .tel-modal__desc {
+    font-size: 14px;
+  }
 }
 
 .policy-modal {
@@ -2802,15 +2946,15 @@ body.has-policy-modal {
   filter: brightness(0.98);
 }
 
-.floating-line {
-  background: var(--brand-line);
+.floating-tel {
+  background: var(--brand-tel);
 }
 
 .floating-kakao {
-  background: #fbe300;
+  background: var(--brand-kakao);
 }
 
-.floating-line__symbol,
+.floating-tel__symbol,
 .floating-kakao__symbol {
   width: 29px;
   height: 29px;
@@ -3516,7 +3660,7 @@ body.has-policy-modal {
     height: 44px;
   }
 
-  .floating-line__symbol,
+  .floating-tel__symbol,
   .floating-kakao__symbol {
     width: 26px;
     height: 26px;

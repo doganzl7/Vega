@@ -157,6 +157,82 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  // 전화 상담 버튼([data-tel-consult])을 가로채 안내 팝업을 띄우고 카카오톡으로 넘깁니다.
+  const setupTelRedirect = () => {
+    const modal = document.querySelector('[data-tel-modal]');
+    if (!modal || modal.dataset.telModalReady === 'true') return;
+    modal.dataset.telModalReady = 'true';
+
+    const REDIRECT_SECONDS = 3;
+    const dialog = modal.querySelector('.tel-modal__dialog');
+    const goLink = modal.querySelector('[data-tel-modal-go]');
+    const countEl = modal.querySelector('[data-tel-modal-count]');
+    const closeButtons = modal.querySelectorAll('[data-tel-modal-close]');
+
+    let lastFocusedElement = null;
+    let closeTimer = 0;
+    let tickTimer = 0;
+
+    const stopCountdown = () => {
+      window.clearInterval(tickTimer);
+      tickTimer = 0;
+    };
+
+    const closeModal = () => {
+      stopCountdown();
+      window.clearTimeout(closeTimer);
+      modal.classList.remove('is-open');
+      modal.classList.add('is-closing');
+      document.body.classList.remove('has-tel-modal');
+      closeTimer = window.setTimeout(() => {
+        modal.hidden = true;
+        modal.classList.remove('is-closing');
+        if (lastFocusedElement) lastFocusedElement.focus();
+      }, 260);
+    };
+
+    const openModal = (trigger) => {
+      window.clearTimeout(closeTimer);
+      lastFocusedElement = trigger;
+      modal.hidden = false;
+      modal.classList.remove('is-closing');
+      document.body.classList.add('has-tel-modal');
+      window.requestAnimationFrame(() => {
+        modal.classList.add('is-open');
+      });
+      if (dialog) dialog.focus();
+
+      let remaining = REDIRECT_SECONDS;
+      if (countEl) countEl.textContent = String(remaining);
+      stopCountdown();
+      tickTimer = window.setInterval(() => {
+        remaining -= 1;
+        if (countEl) countEl.textContent = String(Math.max(remaining, 0));
+        if (remaining > 0) return;
+        stopCountdown();
+        if (goLink) window.location.href = goLink.href;
+      }, 1000);
+    };
+
+    // 위임 처리 — 페이지 전환으로 본문이 교체돼도 계속 동작합니다.
+    // 링크 자체의 href 는 카카오톡이라 JS 가 죽어도 그대로 연결되고,
+    // 마우스오버·소스보기 어디에도 전화번호가 드러나지 않습니다.
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const telLink = target ? target.closest('[data-tel-consult]') : null;
+      if (!telLink) return;
+      event.preventDefault();
+      openModal(telLink);
+    });
+
+    closeButtons.forEach((button) => button.addEventListener('click', closeModal));
+    if (goLink) goLink.addEventListener('click', stopCountdown);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  };
+
   const updateActiveNav = (pathname) => {
     document.querySelectorAll('.site-nav__link').forEach((link) => {
       const linkPath = new URL(link.href, window.location.href).pathname;
@@ -254,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setupReveal();
         setupSmoothDetails();
         setupPolicyModal();
+        setupTelRedirect();
         setupSectionScrollButtons();
         setupBackToTop();
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -274,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupReveal();
   setupSmoothDetails();
   setupPolicyModal();
+  setupTelRedirect();
   setupSectionScrollButtons();
   setupBackToTop();
 

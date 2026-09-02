@@ -12,17 +12,17 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
           <span class="utility-notice__group">
             <strong>365일 24시간 연중무휴 언제든 빠른상담 가능!</strong>
             <i class="utility-notice__divider" aria-hidden="true"></i>
-            <span class="utility-notice__line">LINE에서 빠르고 친절한 상담 받아보세요! 입금까지 3분이면 충분합니다.</span>
+            <span class="utility-notice__kakao">카카오톡으로 빠르고 친절한 상담 받아보세요! 대기 없이 바로 연결됩니다.</span>
           </span>
           {/* 모바일 흐름 배너용 복제본 — 데스크톱에서는 숨김 */}
           <span class="utility-notice__group utility-notice__group--clone" aria-hidden="true">
             <strong>365일 24시간 연중무휴 언제든 빠른상담 가능!</strong>
             <i class="utility-notice__divider"></i>
-            <span class="utility-notice__line">LINE에서 빠르고 친절한 상담 받아보세요! 입금까지 3분이면 충분합니다.</span>
+            <span class="utility-notice__kakao">카카오톡으로 빠르고 친절한 상담 받아보세요! 대기 없이 바로 연결됩니다.</span>
           </span>
         </span>
       </p>
-      <a class="utility-cta" href={siteConfig.lineUrl}>라인 상담 바로가기</a>
+      <a class="utility-cta" href={siteConfig.kakaoUrl}>카카오톡 상담</a>
     </div>
   </div>
 
@@ -34,7 +34,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
       <div class="site-header__action-block">
         <a class="site-button site-button--kakao" href={siteConfig.kakaoUrl}>카카오톡 상담</a>
-        <a class="site-button site-button--line" href={siteConfig.lineUrl}>라인 상담</a>
+        <a class="site-button site-button--tel" href={siteConfig.kakaoUrl} data-tel-consult>전화 상담</a>
       </div>
       <button class="site-header__menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" data-mobile-menu-toggle>
         <span class="site-header__menu-line"></span>
