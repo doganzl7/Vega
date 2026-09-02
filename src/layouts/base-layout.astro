@@ -1,0 +1,113 @@
+﻿---
+import '../styles/global.css';
+import SiteHeader from '../components/site-header.astro';
+import SiteFooter from '../components/site-footer.astro';
+import { siteConfig } from '../data/site-data.js';
+
+
+const {
+  title = `${siteConfig.brandName} | 소액결제 · 정보이용료 · 신용카드 현금화`,
+  description = '소액결제, 정보이용료, 신용카드 상담을 빠르고 안전하게 안내합니다. 상담 후 지급률과 가능 여부를 정확히 확인하세요.',
+  pageClass = 'site-page',
+  canonical = '/'
+} = Astro.props;
+
+const canonicalUrl = new URL(canonical, Astro.site ?? 'https://example.com').toString();
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+<!-- Google tag (gtag.js) event - delayed navigation helper -->
+<script>
+  // Helper function to delay opening a URL until a gtag event is sent.
+  // Call it in response to an action that should navigate to a URL.
+  function gtagSendEvent(url) {
+    var callback = function () {
+      if (typeof url === 'string') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'kakaotag', {
+      'event_callback': callback,
+      'event_timeout': 2000,
+      // <event_parameters>
+    });
+    return false;
+  }
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CVY0Z5W16R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CVY0Z5W16R');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5JMR5NJC');</script>
+<!-- End Google Tag Manager -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="/images/og_image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#ef1f2d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/scripts/site.js" defer></script>
+  </head>
+  <body class={pageClass}>
+    <SiteHeader />
+    <div>
+      <main id="main-content">
+        <slot />
+      </main>
+      <aside class="floating" aria-label="빠른 상담 버튼">
+        <div class="floating_bubble" aria-hidden="true">
+          <strong>24</strong>시간<br />
+          친절 대응
+        </div>
+        <a class="floating_btn floating-tel" href={siteConfig.kakaoUrl} data-tel-consult aria-label="전화 상담">
+          <img class="floating-tel__symbol" src="/images/phone_symbol.svg" alt="" loading="lazy" />
+        </a>
+        <a class="floating_btn floating-kakao" href={siteConfig.kakaoUrl} aria-label="카카오톡 상담">
+          <img class="floating-kakao__symbol" src="/images/kakaotalk_symbol.png" alt="" loading="lazy" />
+        </a>
+      </aside>
+      <button class="back-to-top" type="button" aria-label="맨 위로 이동" data-back-to-top></button>
+
+      <!-- 전화 상담 버튼 클릭 시 카카오톡으로 우회 연결하는 안내 팝업 -->
+      <div class="tel-modal" data-tel-modal hidden>
+        <div class="tel-modal__backdrop" data-tel-modal-close></div>
+        <section class="tel-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="tel-modal-title" aria-describedby="tel-modal-desc" tabindex="-1">
+          <button class="tel-modal__close" type="button" aria-label="닫기" data-tel-modal-close>×</button>
+          <span class="tel-modal__icon" aria-hidden="true"></span>
+          <h2 class="tel-modal__title" id="tel-modal-title">카카오톡으로 연결합니다</h2>
+          <p class="tel-modal__desc" id="tel-modal-desc">현재 전화 문의 증가로 인하여<br />카카오톡 상담으로 연결해 드립니다.</p>
+          <a class="site-button site-button--kakao site-button--large tel-modal__cta" href={siteConfig.kakaoUrl} data-tel-modal-go>카카오톡으로 연결하기</a>
+          <p class="tel-modal__hint"><span data-tel-modal-count>3</span>초 후 자동으로 연결됩니다</p>
+        </section>
+      </div>
+
+      <SiteFooter />
+    </div>
+  </body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5JMR5NJC"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+</html>
