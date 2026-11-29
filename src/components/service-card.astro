@@ -1,0 +1,12 @@
+---
+import MaskIcon from './mask-icon.astro';
+const { card, className = '' } = Astro.props;
+const [before, value, after] = card.rate.split(/(\d+%)/);
+---
+<article class={`service-card ${className}`.trim()}>
+  <span class="service-card__rate">{before}<strong>{value}</strong>{after}</span>
+  <h3 set:html={card.shortTitle ? card.shortTitle.replace(/\n/g, '<br />') : card.title}></h3>
+  <p>{card.summary}</p>
+  <a class="text-link" href={card.href ?? '/service'}>자세히 보기</a>
+  <MaskIcon src={card.icon} className="service-card__icon" />
+</article>
