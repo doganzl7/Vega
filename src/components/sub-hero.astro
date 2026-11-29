@@ -1,0 +1,14 @@
+---
+import MaskIcon from './mask-icon.astro';
+const { eyebrow, title, description, icon } = Astro.props;
+---
+<section class="sub-hero">
+  <div class="site-container sub-hero__inner">
+    <div class="sub-hero__text">
+      <p class="sub-hero__eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="sub-hero__description">{description}</p>
+    </div>
+    {icon && <MaskIcon src={icon} className="sub-hero__page-icon" />}
+  </div>
+</section>
