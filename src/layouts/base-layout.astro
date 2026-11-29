@@ -18,6 +18,12 @@ const canonicalUrl = new URL(canonical, Astro.site ?? 'https://example.com').toS
 <!doctype html>
 <html lang="ko">
   <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5JMR5NJC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
