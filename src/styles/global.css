@@ -614,6 +614,11 @@ body.is-entering #main-content {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 44px 32px;
+  text-align: center;
+}
+
+.benefit-card__icon {
+  margin-inline: auto;
 }
 
 .benefit-card h3 {
@@ -1580,14 +1585,14 @@ body.is-entering #main-content {
     font-size: 28px;
   }
 
-  .purchase-grid--compact {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px 14px;
-  }
-
   .purchase-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .purchase-grid--compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 14px;
   }
 
   .purchase-item {
