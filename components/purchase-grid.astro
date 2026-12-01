@@ -1,0 +1,15 @@
+---
+import { purchaseList } from '../data/site-data.js';
+const { compact = false } = Astro.props;
+---
+<ol class={`purchase-grid${compact ? ' purchase-grid--compact' : ''}`}>
+  {purchaseList.map((item, index) => (
+    <li class="purchase-item">
+      <img class="purchase-item__logo" src={item.image} alt="" width="512" height="512" loading="lazy" />
+      <div class="purchase-item__text">
+        <p class="purchase-item__meta"><span class="purchase-item__no">#{index + 1}</span>{item.kind}</p>
+        <h3 class="purchase-item__name">{item.name}</h3>
+      </div>
+    </li>
+  ))}
+</ol>

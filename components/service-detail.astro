@@ -1,0 +1,31 @@
+---
+import MaskIcon from './mask-icon.astro';
+const { card } = Astro.props;
+const [before, value, after] = card.rate.split(/(\d+%)/);
+---
+<article class="service-detail-card">
+  <p class="service-detail-card__rate">
+    <span>{before.trim()}</span>
+    <strong>{value}</strong>
+    <span>{after.trim()}</span>
+  </p>
+  <div class="service-detail-card__body">
+    <MaskIcon src={card.icon} className="service-detail-card__icon" />
+    <h2>{card.title}</h2>
+    <p>{card.description}</p>
+  </div>
+  <ul class="service-detail-card__points">
+    {card.points.map((point, index) => (
+      <li>
+        <span>{point}</span>
+        {index === 0 && card.brands && (
+          <span class="brand-chips">
+            {card.brands.map((brand) => brand.image
+              ? <span class={`brand-chip brand-chip--logo${brand.cover ? ' brand-chip--cover' : ''}`}><img src={brand.image} alt={brand.name} width="20" height="20" loading="lazy" /></span>
+              : <span class="brand-chip">{brand.name}</span>)}
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+</article>
